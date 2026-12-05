@@ -1,8 +1,9 @@
 class Solution {
     public int firstMatchingIndex(String s) {
+        int ans = Integer.MAX_VALUE;
         int n = s.length();
-        for (int i = 0; i <= n / 2; i++)
-            if (s.charAt(i) == s.charAt(n - i - 1))
+        for(int i = 0; i <= s.length()/2; i++)
+            if(s.charAt(i) == s.charAt(n - i - 1))
                 return i;
         return -1;
     }
