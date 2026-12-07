@@ -23,10 +23,12 @@ class Solution {
       init(beforeItems);
 
       List<Integer> sortedGroups = topologySort(inDegreeGroupGraph, groupGraph);
-      List<Integer> sortedItems = topologySort(inDegreeNodeGraph, nodeGraph);
-
       if(flag)
-        return new int[]{};
+        return new int[0];
+      List<Integer> sortedItems = topologySort(inDegreeNodeGraph, nodeGraph);
+      if(flag)
+        return new int[0];
+
 
       Map<Integer, List<Integer>> sortedByGroup = new HashMap<>();
 
