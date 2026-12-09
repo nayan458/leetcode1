@@ -1,6 +1,8 @@
 class Solution {
+    
     private Set<String> subStrings;
     private Map<Character, Set<Character>> hm;
+
     public boolean matchReplacement(String s, String sub, char[][] mappings) {
 
       this.subStrings = new HashSet<>();
@@ -24,7 +26,7 @@ class Solution {
         for(int i = 0; i < k; i++) {
           char targetChar = target.charAt(i);
           char currChar = sub.charAt(i);
-          if(currChar == targetChar || (hm.containsKey(currChar) && hm.get(currChar).contains(targetChar)))
+          if(currChar == targetChar || hm.getOrDefault(currChar,Collections.emptySet()).contains(targetChar))
             if(i == (k-1))
               return true;
             else
