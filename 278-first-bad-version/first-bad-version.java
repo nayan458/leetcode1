@@ -6,8 +6,11 @@ public class Solution extends VersionControl {
         int l = 1, r = n;
         while(l < r) {
             int mid = l + (r - l) / 2;
-            if(isBadVersion(mid))
+            if(isBadVersion(mid)) {
                 r = mid;
+                if(!isBadVersion(r-1))
+                    return r;
+            }
             else
                 l = mid + 1;
         }
